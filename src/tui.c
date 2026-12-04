@@ -210,10 +210,13 @@ static void draw(History *history, Colors *colors, int top, bool follow,
         for (size_t s = 0; s < line->count; s++) {
             if (column >= width)
                 break;
+            wattrset(stdscr, line->segments[s].attr);
             mvwaddnwstr(stdscr, row, column, line->segments[s].text,
                         width - column);
             column += (int)wcslen(line->segments[s].text);
         }
+
+        wattrset(stdscr, A_NORMAL);
     }
 
     int available = width - 2;
