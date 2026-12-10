@@ -6,7 +6,7 @@ ncurses_cflags := env("NCURSES_CFLAGS", "")
 ncurses_libs := env("NCURSES_LIBS", "-lncursesw")
 
 target := "build"
-binary := "multichat_client"
+binary := "client"
 core_sources := "src/protocol.c src/net.c src/util.c src/wrap.c src/history.c src/roster.c src/chat.c"
 
 default: build
